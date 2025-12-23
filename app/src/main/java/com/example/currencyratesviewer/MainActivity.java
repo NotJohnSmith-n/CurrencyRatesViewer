@@ -6,9 +6,7 @@ import android.os.Looper;
 import android.text.Editable;
 import android.text.TextWatcher;
 import android.util.Log;
-import android.view.View;
 import android.widget.ArrayAdapter;
-import android.widget.Button;
 import android.widget.EditText;
 import android.widget.ListView;
 import android.widget.Toast;
@@ -22,7 +20,6 @@ public class MainActivity extends AppCompatActivity {
 
     private ListView listViewCurrencies;
     private EditText etFilter;
-    private Button btnFilter;
 
     private List<Currency> allCurrencies = new ArrayList<>();
     private ArrayAdapter<String> listAdapter;
@@ -44,7 +41,6 @@ public class MainActivity extends AppCompatActivity {
         Log.i(TAG, "initializeViews called");
         listViewCurrencies = findViewById(R.id.listViewCurrencies);
         etFilter = findViewById(R.id.etFilter);
-        btnFilter = findViewById(R.id.btnFilter);
 
         listAdapter = new ArrayAdapter<>(this, R.layout.list_item_currency, displayList);
         listViewCurrencies.setAdapter(listAdapter);
@@ -52,15 +48,6 @@ public class MainActivity extends AppCompatActivity {
 
     private void setupListeners() {
         Log.i(TAG, "setupListeners called");
-
-        btnFilter.setOnClickListener(new View.OnClickListener() {
-            @Override
-            public void onClick(View v) {
-                Log.i(TAG, "Filter button clicked");
-                String query = etFilter.getText().toString().trim().toUpperCase();
-                filterData(query);
-            }
-        });
 
         etFilter.addTextChangedListener(new TextWatcher() {
             @Override
